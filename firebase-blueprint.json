@@ -1,0 +1,41 @@
+{
+  "entities": {
+    "Ride": {
+      "title": "Ride Request",
+      "description": "A ride request from a passenger to a driver",
+      "type": "object",
+      "properties": {
+        "passengerId": { "type": "string", "description": "UID of the passenger" },
+        "passengerName": { "type": "string", "description": "Name of the passenger" },
+        "destination": { "type": "string", "description": "Destination name" },
+        "price": { "type": "number", "description": "Agreed price" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "completed", "cancelled"], "description": "Current status of the ride" },
+        "driverId": { "type": "string", "description": "UID of the driver who accepted" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["passengerId", "destination", "price", "status", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User specific data and roles",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["passenger", "driver"], "description": "User role" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "User email" }
+      },
+      "required": ["role", "displayName"]
+    }
+  },
+  "firestore": {
+    "/rides/{rideId}": {
+      "schema": "Ride",
+      "description": "Collection of ride requests"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile documents"
+    }
+  }
+}

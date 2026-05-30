@@ -1,0 +1,18 @@
+export const AVAILABLE_CITIES = [
+  'Irecê',
+  'São Gabriel',
+  'Lapão',
+  'Presidente Dutra',
+  'João Dourado',
+  'Ibititá',
+  'Central',
+  'Canarana',
+  'América Dourada',
+  'Uibaí',
+  'Jussara',
+  'Ibipeba',
+  'Barra do Mendes',
+  'Barro Alto',
+  'Cafarnaum',
+  'Itaguaçu da Bahia',
+];

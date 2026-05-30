@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "470473000956",
+    "project_id": "motoflash-irece",
+    "storage_bucket": "motoflash-irece.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:470473000956:android:1650ad312d0841bf505479",
+        "android_client_info": {
+          "package_name": "com.motoflash.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "470473000956-bn5vo0ap51ei66qcgcgvn0f28va92rqu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.motoflash.app",
+            "certificate_hash": "ba5d7e6ef20bef2395a9ab33e698029f777162ae"
+          }
+        },
+        {
+          "client_id": "470473000956-d93vaq5jgpoj1rlcnet3m6r5f70r0ib4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.motoflash.app",
+            "certificate_hash": "948844bc307d790c67d3625a1b2712a6838215af"
+          }
+        },
+        {
+          "client_id": "470473000956-qsjedko2atlhbvnp7k2fditc297vt4jg.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFukA2ftbDNi7NQCrXvjjNGJ-fWoy3RkM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "470473000956-qsjedko2atlhbvnp7k2fditc297vt4jg.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

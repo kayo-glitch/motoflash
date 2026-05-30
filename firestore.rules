@@ -1,0 +1,115 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+    function isAdmin() {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+    function rideData(rideId) {
+      return get(/databases/$(database)/documents/corridas/$(rideId)).data;
+    }
+    function isRidePassenger(rideId) {
+      return isSignedIn() &&
+        (rideData(rideId).clienteId == request.auth.uid ||
+         rideData(rideId).passengerId == request.auth.uid ||
+         rideData(rideId).clientId == request.auth.uid ||
+         rideData(rideId).passageiroId == request.auth.uid ||
+         rideData(rideId).passengerUid == request.auth.uid);
+    }
+    function isRideDriver(rideId) {
+      return isSignedIn() &&
+        (rideData(rideId).driverId == request.auth.uid ||
+         rideData(rideId).motoristaId == request.auth.uid ||
+         rideData(rideId).driverUid == request.auth.uid);
+    }
+    function isRideParticipant(rideId) {
+      return isRidePassenger(rideId) || isRideDriver(rideId);
+    }
+
+    match /corridas/{rideId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn();
+      allow update: if isSignedIn();
+      allow delete: if false;
+
+      match /mensagens/{msgId} {
+        allow read: if isSignedIn();
+        allow create: if isSignedIn() &&
+          (!('senderId' in request.resource.data) ||
+           request.resource.data.senderId == request.auth.uid);
+        allow update, delete: if false;
+      }
+    }
+
+    match /drivers/{driverId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn();
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isAdmin() ||
+        (isSignedIn() && isOwner(userId) &&
+          (!('cpf' in resource.data) ||
+           request.resource.data.cpf == resource.data.cpf));
+      allow delete: if isSignedIn() && isOwner(userId);
+      allow list: if isAdmin();
+
+      match /user_notifications/{notificationId} {
+        allow read, update: if isSignedIn() && isOwner(userId);
+        allow create, delete: if isAdmin();
+      }
+    }
+
+    // ── Reserva única de CPF ──────────────────────────────
+    match /cpfs/{cpfId} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isSignedIn() &&
+        cpfId == request.resource.data.cpf &&
+        request.resource.data.ownerUid == request.auth.uid &&
+        !exists(/databases/$(database)/documents/cpfs/$(cpfId));
+      allow update: if false;
+      allow delete: if isSignedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // ── Blacklist (bloqueio anônimo entre usuários) ──────
+    match /blacklist/{docId} {
+      allow read, list: if isSignedIn() &&
+        (resource == null ||
+         resource.data.blockerUid == request.auth.uid ||
+         resource.data.blockedUid == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+        request.resource.data.blockerUid == request.auth.uid;
+
+      allow delete: if isSignedIn() &&
+        resource.data.blockerUid == request.auth.uid;
+
+      allow update: if false;
+    }
+
+    // ── Reports / denúncias ──────────────────────────────
+    match /reports/{reportId} {
+      allow create: if isSignedIn() &&
+        request.resource.data.reporter_id == request.auth.uid &&
+        request.resource.data.reported_user_id is string &&
+        request.resource.data.ride_id is string &&
+        request.resource.data.reason is string;
+      allow read, update: if isAdmin();
+      allow delete: if false;
+    }
+
+    match /app_config/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

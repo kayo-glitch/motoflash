@@ -1,0 +1,6 @@
+{
+  "name": "MotoFlash",
+  "description": "Aplicativo moderno de mototáxi com interface para passageiros e motoristas, seleção de destino e alertas em tempo real.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

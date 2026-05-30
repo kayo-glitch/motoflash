@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MotoFlash</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-title" content="MotoFlash" />
+    <meta name="application-name" content="MotoFlash" />
+    <meta name="description" content="MotoFlash: mototáxi rápido, seguro e simples." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MotoFlash" />
+    <meta property="og:title" content="MotoFlash" />
+    <meta property="og:description" content="Mototáxi rápido, seguro e simples." />
+    <meta property="og:image" content="https://motoflash-irece.web.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MotoFlash" />
+    <meta name="twitter:description" content="Mototáxi rápido, seguro e simples." />
+    <meta name="twitter:image" content="https://motoflash-irece.web.app/og-image.png" />
+    <script>
+      (function () {
+        var key = 'motoflash-cache-recovery';
+        function recover() {
+          if (sessionStorage.getItem(key)) return;
+          sessionStorage.setItem(key, '1');
+          Promise.resolve()
+            .then(function () {
+              if ('caches' in window) {
+                return caches.keys().then(function (keys) {
+                  return Promise.all(keys.map(function (name) { return caches.delete(name); }));
+                });
+              }
+            })
+            .then(function () {
+              if ('serviceWorker' in navigator) {
+                return navigator.serviceWorker.getRegistrations().then(function (regs) {
+                  return Promise.all(regs.map(function (reg) { return reg.unregister(); }));
+                });
+              }
+            })
+            .finally(function () { window.location.reload(); });
+        }
+        window.addEventListener('error', function (event) {
+          var target = event && event.target;
+          if (target && (target.tagName === 'SCRIPT' || target.tagName === 'LINK')) recover();
+          if (String(event.message || '').includes('dynamically imported module')) recover();
+        }, true);
+        window.addEventListener('unhandledrejection', function (event) {
+          if (String((event.reason && event.reason.message) || event.reason || '').includes('dynamically imported module')) recover();
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

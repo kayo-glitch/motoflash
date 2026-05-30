@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MotoFlash</string>
+    <string name="title_activity_main">MotoFlash</string>
+    <string name="package_name">com.motoflash.app</string>
+    <string name="custom_url_scheme">com.motoflash.app</string>
+    <string name="server_client_id">470473000956-qsjedko2atlhbvnp7k2fditc297vt4jg.apps.googleusercontent.com</string>
+</resources>
